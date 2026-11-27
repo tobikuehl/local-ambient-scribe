@@ -1,0 +1,34 @@
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Local Audio, Models & Patient Databases (Zero-Retention / Privacy)
+*.wav
+*.mp3
+*.opus
+*.flac
+*.bin
+*.gguf
+*.sqlite
+*.sqlite3
+*.db
+data/
+logs/
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,17 @@
+! Title: Physiotherapy & Manual Medicine Terminology (Non-Diagnostic Highlighting)
+! Description: Deterministic lexical highlighting only. No clinical scoring or automated diagnosis.
+! License: CC0-1.0
+
+# Anatomical & Biomechanical Terms
+Iliosakralgelenk
+ISG
+Sacrum
+Lumbalgie
+HVLA
+M. piriformis
+Beinlängendifferenz
+
+# Explicit Documentation Markers
+Aufklärung erfolgt
+Einwilligung erteilt
+Kontraindikation geprüft

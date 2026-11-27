@@ -1,0 +1,17 @@
+[project]
+name = "local-ambient-scribe"
+version = "0.1.0-stub"
+description = "Local-first, modular ambient documentation tool following the Unix philosophy."
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "pydantic>=2.10.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "S", "B", "UP"]
+ignore = ["S310"]  # Allow local urllib/http calls to localhost Ollama & ambient-bridge
