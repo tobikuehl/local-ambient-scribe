@@ -61,4 +61,4 @@ See [`SCOPE.md`](./SCOPE.md) for strict prototype boundaries. Future plugin inte
 ---
 
 ## License
-Open Source (AGPL-3.0 — [Maximaler Schutz gegen geschlossene kommerzielle Vereinnahmung („Cloud-Schlupfloch“), während ich als alleiniger Urheber für späteres Dual Licensing völlig flexibel bleibe]).
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
