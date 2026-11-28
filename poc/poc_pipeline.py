@@ -2,6 +2,7 @@ import json
 import os
 import ssl
 import urllib.request
+
 from faster_whisper import WhisperModel
 
 AUDIO_FILE = os.getenv("SCRIBE_AUDIO_FILE", "test_gespraech.wav")
