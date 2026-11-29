@@ -5,8 +5,8 @@ This project follows the **Unix philosophy**: modular, single-purpose local comp
 
 ## In Scope (Core Prototype)
 1. **Local Audio & Speaker Diarization:** Offline transcription (`whisper.cpp` / `faster-whisper`) combined with a local therapist voice-print to separate practitioner and client speech.
-2. **Dual-Stream Extraction (FILO & Configurable Templates):**
-   - **Clinical/Session Documentation:** Structured output (e.g., SOAP) processed in reverse-chronological/FILO order for quick review.
+2. **Dual-Stream Extraction (LIFO & Configurable Templates):**
+   - **Clinical/Session Documentation:** Structured output (e.g., SOAP) processed in reverse-chronological/LIFO order for quick review.
    - **Therapeutic Alliance Memory:** Extraction of non-clinical rapport/smalltalk notes into a separate local SQLite database for session preparation.
 3. **Community-Curated Hotword Lists (uBlock-Origin Style):** Subscribable, plain-text/YAML keyword lists for deterministic terminology highlighting only (strictly non-diagnostic; no clinical risk scoring or automated red-flag calculation to remain outside EU MDR SaMD scope).
 4. **Decoupled Output Interface:** Clean local JSON webhook feeding downstream consumers such as [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge) (for closed EHRs) or future native EHR APIs.
