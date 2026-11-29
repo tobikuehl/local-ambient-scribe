@@ -4,13 +4,13 @@
 ---
 
 ## 1. Core Idea & Problem Statement
-Practitioners in osteopathy, physiotherapy, speech therapy, psychotherapy, and counseling face heavy administrative documentation loads while being bound by strict medical confidentiality (GDPR / § 203 StGB). Commercial cloud-based "ambient scribes" create unacceptable privacy risks and vendor lock-in.
+Practitioners in osteopathy, physiotherapy, speech therapy, psychotherapy, and counseling face heavy administrative documentation loads while being bound by strict medical confidentiality (GDPR / § 203 StGB: confidetiality). Commercial cloud-based "ambient scribes" create unacceptable privacy risks and vendor lock-in.
 
 `local-ambient-scribe` runs **100% locally on practice hardware** (e.g., a dedicated mini-PC) and splits conversation processing into clean, independent, auditable steps:
 
 1. **Offline Transcription & Voice-Print Diarization:** Uses local speech-to-text (`faster-whisper` / `whisper.cpp`) paired with a local practitioner voice print to separate practitioner and client turns without cloud connectivity.
 2. **Dual-Stream Separation (Clinical Documentation vs. Therapeutic Alliance):**
-   - **Clinical Documentation (LIFO & Custom Templates):** Structures relevant clinical facts into configurable formats (e.g., **SOAP**, BIRP, or plain markdown), ordered reverse-chronologically (LIFO) for rapid review.
+   - **Clinical Documentation (LIFO & Custom Templates):** Structures relevant clinical facts into configurable formats (e.g., **SOAP**/Subjectiv+Objectiv+Assessment+Plan, BIRP/Behaviour+Intervention+Response+Plan, or plain markdown), ordered reverse-chronologically (LIFO) for rapid review.
    - **Therapeutic Alliance Memory (Local SQLite):** Extracts non-clinical rapport and smalltalk details (e.g., personal milestones, hobbies, family context) into a separate local SQLite database to help practitioners prepare for future sessions without cluttering the medical record.
 3. **Community-Curated Lexical Highlighting (uBlock-Origin Style):** Supports subscribable, plain-text/YAML keyword lists for domain-specific terminology highlighting across disciplines (e.g., physiotherapy, psychotherapy, speech therapy).
 4. **Decoupled Output Architecture (Unix Philosophy):** Outputs structured JSON payloads over a local interface so downstream tools—such as [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge) for closed web-based EHRs (e.g., Lemniscus) or future native REST APIs—can consume drafts independently.
