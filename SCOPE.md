@@ -15,5 +15,8 @@ This project follows the **Unix philosophy**: modular, single-purpose local comp
 To ensure a robust, production-ready core within the initial prototype timeline, the following features are deliberately deferred to future plugin modules:
 - **Paralinguistic Audio Information Retrieval (AIR):** Detection of non-verbal cues (sighs, vocal stress shifts, prosody changes).
 - **Biometric Hardware Integration:** External sensor streams (e.g., *HealthyPi* vitals).
-- **Direct Vendor API Adapters:** Native write-connectors once closed EHR vendors open official REST APIs.
-    - Ideas to explore: [Lemniscus](https://lemniscus.de), [Thera-Pi](https://thera-pi.org), [Med-Plum](https://www.medplum.com/docs) etc.
+- **Direct Vendor API Adapters:** Native write-connectors once closed EHR vendors open official REST APIs. Ideas to explore:
+    - Contacting [Lemniscus](https://lemniscus.de) directly,
+    - [Thera-Pi](https://thera-pi.org),
+    - [Med-Plum](https://www.medplum.com/docs) etc.
+- **Web App (PWA)** for integration of e. g. between-session Patient Reported Outcomes (PROMs).
