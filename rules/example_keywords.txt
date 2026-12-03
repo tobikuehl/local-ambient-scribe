@@ -2,14 +2,127 @@
 ! Description: Deterministic lexical highlighting only. No clinical scoring or automated diagnosis.
 ! License: CC0-1.0
 
-# Anatomical & Biomechanical Terms
+# Anatomical Terms
+Omentum
+Omentum minus
+Omentum majus
+Mesenterium
+Sphinkter
+Sphinkter von Oddi
+ICK
+Ileozäkalklappe
+Liquor
+Dura mater
+Vagus
+Nervus vagus
+Parasympathikus
+Sympathikus
+HWS
+C2
+2. Halswirbel
+C5
+5. Halswirbel
+C6
+6. Halswirbel
+C7
+7. Halswirbel
+BWS
+Th1
+1. Brustwirbel
+Th2
+2. Brustwirbel
+Th4
+4. Brustwirbel
+Th5
+5. Brustwirbel
+Th6
+6. Brustwirbel
+Th7
+7. Brustwirbel
+Th8
+8. Brustwirbel
+Th9
+9. Brustwirbel
+Th10
+10. Brustwirbel
+Th11
+11. Brustwirbel
+Th12
+12. Brustwirbel
+Zwerchfell
+Diaphragma
+LWS
+L1
+1. Lendenwirbel
+L3
+3. Lendenwirbel
+L4
+4. Lendenwirbel
+L5
+5. Lendenwirbel
+Sacrum
 Iliosakralgelenk
 ISG
-Sacrum
-Lumbalgie
-HVLA
-M. piriformis
+Piriformis
+Musculus piriformis
+Psoas
+Iliopsoas
+Peritoneum
+Tensor Fasciae Latae
+Musculus Tensor Fasciae Latae
+TFL
+
+# Functional and Medical Terms
 Beinlängendifferenz
+Motilität
+Mobilität
+Lumbalgie
+Dysfunktion
+somatische Dysfunktion
+Läsion
+Restriktion
+Hypertonus
+Hypotonus
+Adhäsion
+Asymmetrie
+Textur
+Turgor
+Endgefühl
+Bewegungsausmaß
+Ptose
+Myofaszial
+Vegetative Reaktion
+VAS
+Visuelle Analogskala
+Ausstrahlung
+Kompensation
+Dekompensation
+dekompensiert
+aufsteigende Kette
+absteigende Kette
+Erstverschlimmerung
+
+# Techniques
+HVLA
+Manipulation
+Thrust
+Triggerpunkt
+Release
+Entspannung
+
+# Special Osteopathic Terms
+PRM
+Primärer Respiratorischer Mechanismus
+kraniosakraler Rhythmus
+SSB
+Synchondrosis sphenobasilaris
+
+# Special Osteopathic Techniques
+Unwinding
+Recoil
+MET
+Muskel-Energie-Technik
+Stillpoint
 
 # Explicit Documentation Markers
 Aufklärung erfolgt
