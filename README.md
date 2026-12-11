@@ -13,7 +13,7 @@ Therapists and clinical practitioners face heavy administrative loads while boun
    - **Clinical Documentation (LIFO & Custom Templates):** Structures relevant clinical facts into configurable formats (e.g., **SOAP**/Subjectiv+Objectiv+Assessment+Plan, BIRP/Behaviour+Intervention+Response+Plan, or plain markdown), ordered reverse-chronologically (LIFO) for rapid review.
    - **Therapeutic Alliance context (local SQLite):** Extracts non-clinical rapport and smalltalk details (e.g., personal milestones, hobbies, family context) into a separate local SQLite database to help practitioners prepare for future sessions without cluttering the medical record.
 3. **Community-Curated Lexical Highlighting (uBlock-Origin Style):** Supports subscribable, plain-text/YAML keyword lists for domain-specific terminology highlighting across disciplines (e.g., physiotherapy, psychotherapy, speech therapy).
-4. **Decoupled Output Architecture (Unix Philosophy):** Outputs structured JSON payloads over a local interface so downstream tools—such as [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge) for closed web-based EHRs (e.g., Lemniscus) or future native REST APIs—can consume drafts independently.
+4. **Decoupled Output Architecture (Unix Philosophy):** Outputs structured JSON payloads over a local interface so downstream tools—such as [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge) (a planned PWA bridge to closed EHRs, e.g., Lemniscus) or future native REST APIs—can consume drafts independently.
 
 ---
 
