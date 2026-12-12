@@ -5,19 +5,19 @@ Instead of a monolithic black box, `local-ambient-scribe` is structured as a mod
 
 ```text
 [ Local Audio Input (PipeWire / Silero VAD) ]
-       │
-       ├──► [ Fast-Track Worker (5–10s Latency) ]
-       │        ├─ Voice-Print Matching (SpeechBrain / Wespeaker)
-       │        ├─ Local ASR (Faster-Whisper INT8)
-       │        └─ Deterministic Keyword Highlighter (uBlock-style lists)
-       │
-       └──► [ Deep-Track Post-Session Orchestrator ]
-                ├─ Timestamp Alignment (WhisperX / #t=start,end)
-                ├─ Structured Extraction (llama.cpp / GBNF JSON Schema)
-                ├─ LIFO State Merger (Latest clinical statement updates prior ones)
-                └─ Dual-Stream Splitter
-                      ├──► Clinical Record Draft ──► [ ambient-bridge ]
-                      └──► Therapeutic Alliance Memory (Local SQLite)
+     │
+     ├──► [ Fast-Track Worker (5–10s Latency) ]
+     │        ├─ Voice-Print Matching (SpeechBrain / Wespeaker)
+     │        ├─ Local ASR (Faster-Whisper INT8)
+     │        └─ Deterministic Keyword Highlighter (uBlock-style lists)
+     │
+     └──► [ Deep-Track Post-Session Orchestrator ]
+              ├─ Timestamp Alignment (WhisperX / #t=start,end)
+              ├─ Structured Extraction (llama.cpp / GBNF JSON Schema)
+              ├─ LIFO State Merger (Latest clinical statement updates prior ones)
+              └─ Dual-Stream Splitter
+                    ├──► Clinical Record Draft ──► [ ambient-bridge ]
+                    └──► Therapeutic Alliance Memory (Local SQLite)
 ```
 
 ## Key Architectural Components
@@ -38,6 +38,52 @@ During clinical or therapeutic consultations, assessments evolve dynamically (e.
 ### 4. Community-Curated Lexical Highlighting (uBlock-Origin Style)
 + Practitioners can subscribe to open, plain-text/YAML keyword lists maintained by domain communities (e.g., physiotherapy, psychotherapy, speech therapy).
 + Matching is strictly deterministic (string/regex matching) with zero cloud telemetry.
+
+```mermaid
+flowchart TD
+    subgraph ZONE1 ["ZONE 1: 100% Local independence (Air-Gap / Clinic LAN, § 203 StGB & DSGVO)"]
+        direction TB
+        
+        MIC["Microphone Audio<br/>(Temporary RAM-/Disk Buffer)"] --> STT["⚙Offline ASR & Diarization<br/>(faster-whisper + Voice-Print)"]
+        STT --> LLM["Local LLM<br/>(Ollama / qwen2.5 - straight JSON)"]
+        
+        LLM --> SPLIT{"Dual Stream<br/> Separation"}
+        
+        SPLIT -->|"Documentation (LIFO)"| FMT["Deterministic Formatter<br/>(PART / STAR / SOAP + Line-1 Header)"]
+        SPLIT -->|"Rapport / Smalltalk"| SQL[("Local SQLite<br/>(Therapeutic Alliance Memory)")]
+        
+        FMT --> LEX["Lexical Keyword Highlighter<br/>(uBlock-Style YAML/TXT - Non-SaMD)"]
+        LEX --> HOOK["Local JSON Webhook<br/>(HTTPS + Bearer-Token)"]
+        
+        subgraph BRIDGE ["ambient-bridge (Docker Host / Mini PC)"]
+            API["FastAPI Backend"]
+            MDNS["Zeroconf / mDNS<br/>(ambient-bridge.local)"]
+            CADDY["Caddy Reverse Proxy<br/>(Local TLS for Web Clipboard API)"]
+            
+            HOOK --> API
+            MDNS -.->|"Zero-Config Discovery"| CADDY
+            API <--> CADDY
+        end
+        
+        CADDY -->|"HTTPS in Clinic WIFI"| PWA["PWA Review-Interface<br/>(Tablet Split-Screen / Desktop)"]
+        
+        PWA -->|"1-Click Verification (#t=start,end)"| PURGE_AUDIO["Purge Audio Buffer<br/>(Following human verification)"]
+    end
+
+    PWA ==>|"ACTIVE HUMAN VERIFICATION<br/>(TRUST BOUNDARY / HANDOVER POINT)"| CLIP
+
+    subgraph ZONE2 ["ZONE 2: Outside the boundaries of the system (Client-OS etc.)"]
+        CLIP["OS-Clipboard<br/>(Clipboard)"]
+        CLIP -.->|"Timer"| WIPE["Clipboard Auto-Wipe<br/>(Automatic Wiping after Inserting)"]
+        CLIP --> EHR["Closed Web EHR<br/>(e. g. Lemniscus - no open Writing-API)"]
+    end
+
+    style ZONE1 fill:#f0f7ff,stroke:#1a4f7c,stroke-width:2px
+    style BRIDGE fill:#e3effd,stroke:#1a4f7c,stroke-dasharray: 5 5
+    style ZONE2 fill:#fff5f5,stroke:#b02a37,stroke-width:2px
+    style PURGE_AUDIO fill:#d4edda,stroke:#155724
+    style WIPE fill:#d4edda,stroke:#155724
+```
 
 ### 5. Decoupled Output & Future Plugin Bus
 + Finalized drafts are emitted as structured JSON payloads to downstream consumers such as [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge) (for closed web-based EHRs) or future native REST APIs.
