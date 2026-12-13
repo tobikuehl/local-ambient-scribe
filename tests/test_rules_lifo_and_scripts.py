@@ -1,6 +1,6 @@
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -11,8 +11,10 @@ class TestLexicalRulesFormat:
     def test_rules_directory_contains_valid_rule_files(self) -> None:
         rules_dir = REPO_ROOT / "rules"
         assert rules_dir.is_dir(), "rules/ directory must exist"
-        rule_files = list(rules_dir.glob("*.yaml")) + list(rules_dir.glob("*.yml")) + list(
-            rules_dir.glob("*.txt")
+        rule_files = (
+            list(rules_dir.glob("*.yaml"))
+            + list(rules_dir.glob("*.yml"))
+            + list(rules_dir.glob("*.txt"))
         )
         assert len(rule_files) >= 1, "At least one community rule list should exist in rules/"
 

@@ -1,6 +1,6 @@
+import re
 from dataclasses import dataclass
 from pathlib import Path
-import re
 from typing import Any
 
 import yaml
@@ -143,4 +143,3 @@ def match_segments(
                     )
                 )
     return highlights
-

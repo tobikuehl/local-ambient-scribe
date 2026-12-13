@@ -1,5 +1,5 @@
 {
-  "$schema": "https://json-schema.org",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/tobikuehl/local-ambient-scribe",
   "title": "LocalAmbientScribePayloadV1",
   "description": "Deterministic output contract for unvalidated clinical session drafts, audio timestamps, and lexical highlights.",
@@ -87,6 +87,13 @@
           "minimum": 0
         }
       }
+    },
+    "plugin_annotations": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PluginAnnotation"
+      }
     }
   },
   "$defs": {
@@ -172,13 +179,6 @@
         },
         "context_snippet": {
           "type": "string"
-        },
-        "plugin_annotations": {
-          "type": "array",
-          "default": [],
-            "items": {
-            "$ref": "#/$defs/PluginAnnotation"
-          }
         }
       }
     },
@@ -212,3 +212,4 @@
     }
   }
 }
+

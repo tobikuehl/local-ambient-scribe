@@ -1,8 +1,8 @@
-from datetime import UTC, datetime
 import json
-from pathlib import Path
 import sqlite3
 import sys
+from datetime import UTC, datetime
+from pathlib import Path
 from uuid import uuid4
 
 import pytest

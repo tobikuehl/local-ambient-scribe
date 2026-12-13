@@ -1,11 +1,11 @@
-from datetime import UTC, datetime
 import json
 import os
-from pathlib import Path
 import sqlite3
 import ssl
 import sys
 import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
 from uuid import UUID, uuid4
 
 from faster_whisper import WhisperModel
@@ -234,4 +234,3 @@ if __name__ == "__main__":
     )
     print("\n--- Validated ScribePayloadV1 ---")
     print(validated_payload.model_dump_json(indent=2))
-
