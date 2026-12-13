@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import any, Literal, Self
+from typing import Any, Literal, Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -66,16 +66,6 @@ class AllianceMemoryRef(StrictModel):
     entry_count: int = Field(..., ge=0)
 
 
-class ScribePayloadV1(StrictModel):
-    schema_version: Literal["1.0.0"] = "1.0.0"
-    status: DraftStatus = "DRAFT"
-    session: SessionMetadata
-    clinical_draft: ClinicalDraft
-    lexical_highlights: list[LexicalHighlight] = Field(default_factory=list)
-    alliance_memory_ref: AllianceMemoryRef
-    plugin_annotations: list[PluginAnnotation] = Field(default_factory=list)
-
-
 class PluginAnnotation(StrictModel):
     plugin_id: str = Field(..., pattern=r"^[a-z0-9-]+$")
     label: str = Field(..., min_length=1)
@@ -88,3 +78,13 @@ class PluginAnnotation(StrictModel):
         if self.end_sec is not None and self.end_sec < self.start_sec:
             raise ValueError("end_sec must be greater than or equal to start_sec")
         return self
+
+
+class ScribePayloadV1(StrictModel):
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    status: DraftStatus = "DRAFT"
+    session: SessionMetadata
+    clinical_draft: ClinicalDraft
+    lexical_highlights: list[LexicalHighlight] = Field(default_factory=list)
+    alliance_memory_ref: AllianceMemoryRef
+    plugin_annotations: list[PluginAnnotation] = Field(default_factory=list)
