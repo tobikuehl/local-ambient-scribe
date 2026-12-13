@@ -51,7 +51,27 @@ To ensure the software remains a **pure documentation and text-structuring utili
 
 ---
 
-## 4. Scope & Stretch Goals
+### 4. Output Payload Contract (`v1`)
+The pipeline emits a deterministic JSON payload to local consumers (e.g., [`ambient-bridge`](https://github.com/tobikuehl/ambient-bridge)). Sensitive therapeutic alliance notes remain isolated in local SQLite and are omitted from the clinical webhook payload:
+
+- **JSON Schema:** [`docs/schemas/scribe-payload.v1.schema.json`](docs/schemas/scribe-payload.v1.schema.json)
+- **Full Example:** [`docs/examples/scribe-payload.v1.example.json`](docs/examples/scribe-payload.v1.example.json)
+
+```json
+{
+  "schema_version": "1.0.0",
+  "regulatory_status": "DRAFT",
+  "clinical_draft": { "template": "SOAP", "order": "LIFO", "sections": [...] },
+  "lexical_highlights": [
+    { "matched_term": "...", "list_source": "osteo-general-de.yaml", "start_sec": 145.2, "end_sec": 146.8 }
+  ],
+  "alliance_memory_ref": { "stored_in_sqlite": true, "entry_count": 2 }
+}
+```
+
+---
+
+## 5. Scope & Stretch Goals
 See [`SCOPE.md`](./SCOPE.md) for strict prototype boundaries. Future plugin interfaces are designed to support optional post-MVP extensions without bloating the core:
 
 + Paralinguistic audio feature extraction (e.g., vocal stress shifts, sighs)

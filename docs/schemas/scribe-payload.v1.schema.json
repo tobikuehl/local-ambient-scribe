@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://github.com/tobikuehl/local-ambient-scribe",
+  "title": "LocalAmbientScribePayloadV1",
+  "description": "Deterministic output contract for unvalidated clinical session drafts, audio timestamps, and lexical highlights.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "session",
+    "clinical_draft",
+    "lexical_highlights",
+    "alliance_memory_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "REVIEWED"]
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "recorded_at", "duration_sec", "audio_source_ref"],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "audio_source_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "clinical_draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template", "order", "sections"],
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "examples": ["SOAP", "BIRP", "MARKDOWN"]
+        },
+        "order": {
+          "type": "string",
+          "enum": ["LIFO", "CHRONOLOGICAL"]
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/DraftSection"
+          }
+        }
+      }
+    },
+    "lexical_highlights": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LexicalHighlight"
+      }
+    },
+    "alliance_memory_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stored_in_sqlite", "entry_count"],
+      "properties": {
+        "stored_in_sqlite": {
+          "type": "boolean"
+        },
+        "entry_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "SpeakerRole": {
+      "type": "string",
+      "enum": ["PRACTITIONER", "CLIENT"]
+    },
+    "TimestampSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_sec", "end_sec", "speaker"],
+      "properties": {
+        "start_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "speaker": {
+          "$ref": "#/$defs/SpeakerRole"
+        }
+      }
+    },
+    "DraftSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "content", "source_timestamps"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string"
+        },
+        "source_timestamps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimestampSpan"
+          }
+        }
+      }
+    },
+    "LexicalHighlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "matched_term",
+        "list_source",
+        "start_sec",
+        "end_sec",
+        "speaker",
+        "context_snippet"
+      ],
+      "properties": {
+        "matched_term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "list_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": ["string", "null"]
+        },
+        "start_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "speaker": {
+          "$ref": "#/$defs/SpeakerRole"
+        },
+        "context_snippet": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

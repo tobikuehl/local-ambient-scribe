@@ -44,7 +44,7 @@ flowchart TD
     subgraph ZONE1 ["ZONE 1: 100% Local independence (Air-Gap / Clinic LAN, § 203 StGB & DSGVO)"]
         direction TB
         
-        MIC["Microphone Audio<br/>(Temporary RAM-/Disk Buffer)"] --> STT["⚙Offline ASR & Diarization<br/>(faster-whisper + Voice-Print)"]
+        MIC["Microphone Audio<br/>(Temporary RAM-/Disk Buffer)"] --> STT["Offline ASR & Diarization<br/>(faster-whisper + Voice-Print)"]
         STT --> LLM["Local LLM<br/>(Ollama / qwen2.5 - straight JSON)"]
         
         LLM --> SPLIT{"Dual Stream<br/> Separation"}
