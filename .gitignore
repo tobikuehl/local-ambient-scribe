@@ -7,12 +7,15 @@
 
 # Python & Virtual Environments
 __pycache__/
-test/__pycache__/
 *.py[cod]
 *$py.class
 venv/
 .venv/
 env/
+.pytest_cache/
+.ruff_cache
+*.sqlite
+*.sqlite3
 
 # Local Audio, Models & Patient Databases (Zero-Retention / Privacy)
 *.wav
