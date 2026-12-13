@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any, Literal, Self
 from uuid import UUID
+from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
