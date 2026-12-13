@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal, Self
+from typing import any, Literal, Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -73,3 +73,18 @@ class ScribePayloadV1(StrictModel):
     clinical_draft: ClinicalDraft
     lexical_highlights: list[LexicalHighlight] = Field(default_factory=list)
     alliance_memory_ref: AllianceMemoryRef
+    plugin_annotations: list[PluginAnnotation] = Field(default_factory=list)
+
+
+class PluginAnnotation(StrictModel):
+    plugin_id: str = Field(..., pattern=r"^[a-z0-9-]+$")
+    label: str = Field(..., min_length=1)
+    start_sec: float = Field(..., ge=0.0)
+    end_sec: float | None = Field(default=None, ge=0.0)
+    data: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def check_time_order(self) -> Self:
+        if self.end_sec is not None and self.end_sec < self.start_sec:
+            raise ValueError("end_sec must be greater than or equal to start_sec")
+        return self

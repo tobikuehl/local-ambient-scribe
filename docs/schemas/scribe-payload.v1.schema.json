@@ -172,6 +172,41 @@
         },
         "context_snippet": {
           "type": "string"
+        },
+        "plugin_annotations": {
+          "type": "array",
+          "default": [],
+            "items": {
+            "$ref": "#/$defs/PluginAnnotation"
+          }
+        }
+      }
+    },
+    "PluginAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plugin_id", "label", "start_sec"],
+      "properties": {
+        "plugin_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "examples": ["air-prosody", "healthypi-vitals"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_sec": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true
         }
       }
     }
