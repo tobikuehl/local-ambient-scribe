@@ -7,6 +7,10 @@ dependencies = [
     "faster-whisper>=1.1.0",
     "pydantic>=2.10.0",
 ]
+optional-dependencies = [
+    "pytest",
+    "jsonschema",
+]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,40 @@
+# Community-curated lexical highlighting list (uBlock-Origin style)
+# Strictly non-diagnostic: highlights terminology in transcripts for human review only.
+
+meta:
+  id: "physio-general-de"
+  name: "Physiotherapie – Allgemeine Befund- & Verlaufsbegriffe (DE)"
+  version: "1.0.0"
+  language: "de"
+  discipline: "physiotherapy"
+  license: "CC0-1.0"
+  maintainer: "community"
+  description: "Deterministische Markierung häufiger Schmerz-, Bewegungs- und Verlaufsbeschreibungen."
+
+defaults:
+  case_sensitive: false
+  whole_word: true
+  speaker_filter: ["CLIENT", "PRACTITIONER"]
+
+rules:
+  - category: "symptom_descriptor"
+    terms:
+      - "ziehende Schmerzen"
+      - "stechender Schmerz"
+      - "Ausstrahlung"
+      - "Kribbeln"
+      - "Taubheitsgefühl"
+      - "Morgensteifigkeit"
+
+  - category: "functional_limitation"
+    terms:
+      - "Bewegungseinschränkung"
+      - "Belastungsschmerz"
+      - "Ruheschmerz"
+      - "Treppensteigen"
+
+  - category: "clinical_question_area"
+    # Optionales Regex-Muster für Wortstämme/Flexionen
+    patterns:
+      - "\\b(schwindel|übelkeit|sehstörung(en)?)\\b"
+    speaker_filter: ["CLIENT", "PRACTITIONER"]
