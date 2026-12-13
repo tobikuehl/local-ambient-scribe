@@ -1,6 +1,6 @@
 [project]
 name = "local-ambient-scribe"
-version = "0.1.0-stub"
+version = "0.1.0-dev0"
 description = "Local-first, modular ambient documentation tool following the Unix philosophy."
 requires-python = ">=3.11"
 dependencies = [
@@ -26,3 +26,5 @@ ignore = ["S310"]  # Allow local urllib/http calls to localhost Ollama & ambient
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "S105", "S603", "S607"]
+
+[tool.setuptools] packages = ["models", "poc"]
