@@ -29,8 +29,11 @@ from poc.rules_loader import (  # noqa: E402
 )
 
 AUDIO_FILE = os.getenv("SCRIBE_AUDIO_FILE", "test_gespraech.wav")
-LLM_API_URL = os.getenv("SCRIBE_LLM_URL", "http://localhost:11434/api/generate")
-LLM_MODEL = os.getenv("SCRIBE_LLM_MODEL", "qwen2.5:7b")
+LLM_API_URL = os.getenv(
+    "SCRIBE_LLM_URL", "http://localhost:13305/api/v1/chat/completions"
+)
+LLM_API_KEY = os.getenv("SCRIBE_LLM_API_KEY", "no-key")
+LLM_MODEL = os.getenv("SCRIBE_LLM_MODEL", "Qwen2.5-7B-Instruct-GGUF")
 AMBIENT_BRIDGE_URL = os.getenv("AMBIENT_BRIDGE_URL", "https://localhost/api/drafts")
 ALLIANCE_DB_PATH = Path(os.getenv("SCRIBE_ALLIANCE_DB", "alliance.sqlite"))
 RULES_DIR = REPO_ROOT / "rules"
@@ -70,38 +73,54 @@ def format_transcript_for_llm(segments: list[TranscriptSegment]) -> str:
     )
 
 
+def _strip_markdown_fences(raw_text: str) -> str:
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    return cleaned
+
+
 def structure_lifo_json(transcript_text: str) -> dict:
-    """Fragt das lokale LLM nach SOAP-Struktur (LIFO) + isolierten Rapport-Notizen."""
-    print("[2/4] Structuring transcript using LIFO logic (Strict JSON)...")
-    prompt = (
+    """Fragt einen OpenAI-kompatiblen Endpunkt (z. B. Lemonade Server) für LIFO-SOAP-JSON an."""
+    print(f"[2/4] Structuring transcript via OpenAI-compatible API ({LLM_API_URL})...")
+    system_prompt = (
         "Du bist ein rein deskriptives Dokumentations-System (Non-SaMD). "
         "Strukturiere das Transkript im SOAP-Format in umgekehrt chronologischer "
         "Reihenfolge (LIFO: P, A, O, S – spätere Aussagen aktualisieren frühere). "
-        "Keine Diagnosen erfinden, nur explizit Gesagtes festhalten. "
+        "Erfinde keine Diagnosen und bewerte keine Risiken; halte nur explizit Gesagtes fest. "
         "Trenne persönliche Beziehungsnotizen (Smalltalk/Alltag) strikt ab. "
-        "Antworte ausschließlich als JSON mit:\n"
+        "Antworte ausschließlich mit einem validen JSON-Objekt mit genau zwei Schlüsseln:\n"
         "- 'sections': Liste von Objekten mit {'key', 'label', 'content', 'start_sec', 'end_sec'}\n"
-        "- 'persoenliche_notizen': Liste von Strings\n\n"
-        f"Transkript:\n{transcript_text}"
+        "- 'persoenliche_notizen': Liste von Strings"
     )
 
     payload = json.dumps(
         {
             "model": LLM_MODEL,
-            "prompt": prompt,
-            "format": "json",
-            "stream": False,
+            "temperature": 0.1,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": f"Transkript:\n{transcript_text}"},
+            ],
         }
     ).encode("utf-8")
 
-    req = urllib.request.Request(
-        LLM_API_URL,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req) as resp:
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {LLM_API_KEY}",
+    }
+    req = urllib.request.Request(LLM_API_URL, data=payload, headers=headers)
+
+    with urllib.request.urlopen(req, timeout=60) as resp:
         result = json.loads(resp.read().decode("utf-8"))
-        return json.loads(result["response"])
+        content = result["choices"][0]["message"]["content"]
+        return json.loads(_strip_markdown_fences(content))
 
 
 def store_alliance_notes(db_path: Path, session_id: UUID, notes: list[str]) -> int:

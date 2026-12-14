@@ -100,3 +100,38 @@ class TestPocPipeline:
         sent = json.loads(req_arg.data.decode("utf-8"))
         assert sent["schema_version"] == "1.0.0"
         assert sent["status"] == "DRAFT"
+
+    def test_structure_lifo_json_uses_openai_chat_completions_format(self) -> None:
+        inner_json = {
+            "sections": [
+                {
+                    "key": "P",
+                    "label": "Plan",
+                    "content": "Kontrolle in 14 Tagen",
+                    "start_sec": 120.0,
+                    "end_sec": 135.0,
+                }
+            ],
+            "persoenliche_notizen": ["Wanderurlaub geplant"],
+        }
+        # Simuliert ein Modell, das trotz json_object-Modus Markdown-Fences ausgibt
+        fenced_content = f"```json\n{json.dumps(inner_json)}\n```"
+        openai_response = json.dumps(
+            {"choices": [{"message": {"content": fenced_content}}]}
+        ).encode("utf-8")
+
+        mock_resp = MagicMock()
+        mock_resp.read.return_value = openai_response
+        mock_resp.__enter__.return_value = mock_resp
+
+        with patch("urllib.request.urlopen", return_value=mock_resp) as mock_urlopen:
+            parsed = poc_pipeline.structure_lifo_json("[0.0s - 10.0s] (CLIENT): Test")
+
+        req_arg = mock_urlopen.call_args[0][0]
+        sent_body = json.loads(req_arg.data.decode("utf-8"))
+
+        assert req_arg.get_header("Authorization").startswith("Bearer ")
+        assert sent_body["response_format"] == {"type": "json_object"}
+        assert sent_body["messages"][0]["role"] == "system"
+        assert sent_body["messages"][1]["role"] == "user"
+        assert parsed == inner_json
