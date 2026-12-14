@@ -166,6 +166,14 @@
         "category": {
           "type": ["string", "null"]
         },
+        "negated": {
+          "type": "boolean",
+          "default": false
+        },
+        "negation_cue": {
+          "type": ["string", "null"],
+          "default": null
+        },
         "start_sec": {
           "type": "number",
           "minimum": 0

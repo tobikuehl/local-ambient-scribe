@@ -3,6 +3,8 @@ from pathlib import Path
 
 import yaml
 
+from poc.rules_loader import TranscriptSegment, load_all_rules, match_segments
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RULES_DIR = REPO_ROOT / "rules"
 
@@ -65,3 +67,30 @@ class TestCommunityRuleLists:
         sample_transcript = "Aufklärung erfolgt, Einwilligung erteilt. Befund: HVLA am ISG links."
         matched = [t for t in terms if re.search(rf"\b{re.escape(t)}\b", sample_transcript, re.I)]
         assert set(matched) == {"Aufklärung erfolgt", "Einwilligung erteilt", "HVLA", "ISG"}
+
+
+class TestNegationDetection:
+    def test_detects_negation_within_same_clause_and_respects_sentence_boundaries(self) -> None:
+        rules = load_all_rules(RULES_DIR)
+        segments = [
+            TranscriptSegment(
+                start_sec=10.0,
+                end_sec=18.0,
+                speaker="CLIENT",
+                text=(
+                    "Es besteht aktuell keine Ausstrahlung ins Bein. "
+                    "Gestern kein Problem. Heute aber Kribbeln."
+                ),
+            )
+        ]
+
+        highlights = match_segments(segments, rules)
+        by_term = {h.matched_term.lower(): h for h in highlights}
+
+        assert "ausstrahlung" in by_term
+        assert by_term["ausstrahlung"].negated is True
+        assert by_term["ausstrahlung"].negation_cue == "keine"
+
+        assert "kribbeln" in by_term
+        assert by_term["kribbeln"].negated is False
+        assert by_term["kribbeln"].negation_cue is None

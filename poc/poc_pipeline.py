@@ -29,9 +29,7 @@ from poc.rules_loader import (  # noqa: E402
 )
 
 AUDIO_FILE = os.getenv("SCRIBE_AUDIO_FILE", "test_gespraech.wav")
-LLM_API_URL = os.getenv(
-    "SCRIBE_LLM_URL", "http://localhost:13305/api/v1/chat/completions"
-)
+LLM_API_URL = os.getenv("SCRIBE_LLM_URL", "http://localhost:13305/api/v1/chat/completions")
 LLM_API_KEY = os.getenv("SCRIBE_LLM_API_KEY", "no-key")
 LLM_MODEL = os.getenv("SCRIBE_LLM_MODEL", "Qwen2.5-7B-Instruct-GGUF")
 AMBIENT_BRIDGE_URL = os.getenv("AMBIENT_BRIDGE_URL", "https://localhost/api/drafts")

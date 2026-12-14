@@ -37,9 +37,7 @@ class TestPocPipeline:
         assert segments[0].text == "Guten Tag, was führt Sie her?"
         assert segments[1].start_sec == 4.3
 
-    def test_build_validated_payload_isolates_notes_and_applies_rules(
-        self, tmp_path: Path
-    ) -> None:
+    def test_build_validated_payload_isolates_notes_and_applies_rules(self, tmp_path: Path) -> None:
         segments = [
             TranscriptSegment(
                 start_sec=10.0,
@@ -77,9 +75,7 @@ class TestPocPipeline:
         assert len(payload.lexical_highlights) >= 1
 
     def test_forward_to_ambient_bridge_sends_validated_json(self, tmp_path: Path) -> None:
-        segments = [
-            TranscriptSegment(start_sec=0.0, end_sec=5.0, speaker="CLIENT", text="Test")
-        ]
+        segments = [TranscriptSegment(start_sec=0.0, end_sec=5.0, speaker="CLIENT", text="Test")]
         payload = poc_pipeline.build_validated_payload(
             audio_path="session.wav",
             segments=segments,

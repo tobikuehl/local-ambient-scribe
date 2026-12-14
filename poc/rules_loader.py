@@ -119,6 +119,44 @@ def _extract_snippet(text: str, start: int, end: int, radius: int = 35) -> str:
     return f"{prefix}{text[left:right].strip()}{suffix}"
 
 
+NEGATION_CUES = frozenset(
+    {
+        "kein",
+        "keine",
+        "keinem",
+        "keinen",
+        "keiner",
+        "keines",
+        "nicht",
+        "nie",
+        "niemals",
+        "ohne",
+        "verneint",
+        "ausgeschlossen",
+        "unauffällig",
+    }
+)
+_CLAUSE_SPLIT_RE = re.compile(r"[.;!?]")
+_WORD_RE = re.compile(r"\b\w+\b", flags=re.UNICODE)
+
+
+def _detect_negation(
+    text: str, match_start: int, lookback_words: int = 4
+) -> tuple[bool, str | None]:
+    """Prüft die letzten N Wörter vor dem Treffer (innerhalb desselben Satzes) auf Negation."""
+    prefix = text[:match_start]
+    # Satzgrenzen respektieren: nur Text nach dem letzten Satzzeichen betrachten
+    last_clause = _CLAUSE_SPLIT_RE.split(prefix)[-1]
+    words = _WORD_RE.findall(last_clause)
+    window = words[-lookback_words:]
+
+    # Von rechts nach links suchen, um das nächstgelegene Negationswort zu finden
+    for word in reversed(window):
+        if word.lower() in NEGATION_CUES:
+            return True, word
+    return False, None
+
+
 def match_segments(
     segments: list[TranscriptSegment],
     rules: list[CompiledRule],
@@ -131,11 +169,14 @@ def match_segments(
             if seg.speaker not in rule.allowed_speakers:
                 continue
             for match in rule.pattern.finditer(seg.text):
+                is_negated, cue = _detect_negation(seg.text, match.start())
                 highlights.append(
                     LexicalHighlight(
                         matched_term=match.group(0),
                         list_source=rule.list_source,
                         category=rule.category,
+                        negated=is_negated,
+                        negation_cue=cue,
                         start_sec=seg.start_sec,
                         end_sec=seg.end_sec,
                         speaker=seg.speaker,

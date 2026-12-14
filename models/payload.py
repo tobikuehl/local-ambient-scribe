@@ -44,6 +44,8 @@ class LexicalHighlight(StrictModel):
     matched_term: str = Field(..., min_length=1)
     list_source: str = Field(..., min_length=1)
     category: str | None = None
+    negated: bool = False
+    negation_cue: str | None = None
     start_sec: float = Field(..., ge=0.0)
     end_sec: float = Field(..., ge=0.0)
     speaker: SpeakerRole
